@@ -64,7 +64,7 @@ sh build.sh 1.0.1
 
 Creates `dist/avnav-scalebar-double-uom-<version>.zip`, `dist/plugin.mjs` and `dist/scalebar-user.js` from `src/scalebar-core.js`, and updates `legacy/scalebar-user.js`. Versions follow [semantic versioning](https://semver.org/); tag releases as `v<version>`.
 
-Nederlandstalige uitleg: [README.nl.md](README.nl.md).
+Nederlandstalige uitleg: [README.nl.md](README.nl.md) en de volledige [handleiding](docs/HANDLEIDING.md).
 
 ## License
 

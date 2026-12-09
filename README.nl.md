@@ -2,6 +2,8 @@
 
 Zoombestendige dubbele schaalbalk voor AvNav: boven km/m, onder nm/yd. Getest op Android; Raspberry Pi, Linux en Windows niet getest.
 
+De volledige handleiding, met alle instellingen, bijwerken en de licentie, staat in [docs/HANDLEIDING.md](docs/HANDLEIDING.md).
+
 ## Installeren
 
 1. Download `avnav-scalebar-double-uom-<versie>.zip` bij [Releases](../../releases).
@@ -25,3 +27,7 @@ Bijwerken: nieuwe zip uploaden over de oude heen.
 | Balk verdwenen | Display Settings → Map → Show User/Plugin objects aan |
 
 De instellingen staan beschreven in [README.md](README.md#settings).
+
+## Licentie
+
+MIT, © 2026 teesix. Zie [LICENSE](LICENSE).
