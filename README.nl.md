@@ -2,7 +2,7 @@
 
 Zoombestendige dubbele schaalbalk voor AvNav: boven km/m, onder nm/yd. Getest op Android; Raspberry Pi, Linux en Windows niet getest.
 
-De volledige handleiding, met alle instellingen, bijwerken en de licentie, staat in [docs/HANDLEIDING.md](docs/HANDLEIDING.md).
+De volledige handleiding, met alle instellingen, bijwerken en de licentie, staat in [docs/HANDLEIDING.md](docs/HANDLEIDING.md). Ook in het [Engels](docs/MANUAL.md) en [Duits](docs/HANDBUCH.md).
 
 ## Installeren
 

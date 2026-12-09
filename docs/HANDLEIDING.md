@@ -1,6 +1,6 @@
 # Handleiding schaalbalk-plugin voor AvNav
 
-Versie 1.0.0 · 9 december 2026
+Versie 1.0.0 · 9 december 2026 · [English](MANUAL.md) · [Deutsch](HANDBUCH.md)
 
 ## Inleiding
 
