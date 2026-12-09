@@ -20,4 +20,5 @@ JSON
 ( cd "$TMP" && rm -f "$OUT/avnav-$PLUGIN-$VERSION.zip" && zip -qr "$OUT/avnav-$PLUGIN-$VERSION.zip" $PLUGIN )
 { printf '/* AvNav scalebar %s - paste at the end of user.js (only for AvNav versions without zip plugins) */\n(function () {\n' "$VERSION"; cat "$TMP/core.js"; printf '\nif (window.avnav && window.avnav.api) registerScaleBar(window.avnav.api);\n})();\n'; } > "$OUT/scalebar-user.js"
 cp "$TMP/$PLUGIN/plugin.mjs" "$OUT/plugin.mjs"
+mkdir -p "$(dirname "$0")/legacy" && cp "$OUT/scalebar-user.js" "$(dirname "$0")/legacy/scalebar-user.js"
 rm -rf "$TMP"

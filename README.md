@@ -52,7 +52,7 @@ The bar is hidden while AvNav's "Show User/Plugin objects" (Display Settings →
 
 ## Older AvNav versions
 
-`scalebar-user.js` (in the release) can be pasted at the end of `user.js` (Files → User → user.js → Edit). Then add the widget via the map widget button. Do not use it together with the zip plugin.
+[`legacy/scalebar-user.js`](legacy/scalebar-user.js) can be pasted at the end of `user.js` (Files → User → user.js → Edit). Then add the widget via the map widget button. Do not use it together with the zip plugin.
 
 ## Building
 
@@ -62,7 +62,7 @@ sh build.sh <version> [widgetName] [outdir] [pluginName]
 sh build.sh 1.0.1
 ```
 
-Creates `dist/avnav-scalebar-double-uom-<version>.zip`, `dist/plugin.mjs` and `dist/scalebar-user.js` from `src/scalebar-core.js`. Versions follow [semantic versioning](https://semver.org/); tag releases as `v<version>`.
+Creates `dist/avnav-scalebar-double-uom-<version>.zip`, `dist/plugin.mjs` and `dist/scalebar-user.js` from `src/scalebar-core.js`, and updates `legacy/scalebar-user.js`. Versions follow [semantic versioning](https://semver.org/); tag releases as `v<version>`.
 
 Nederlandstalige uitleg: [README.nl.md](README.nl.md).
 
