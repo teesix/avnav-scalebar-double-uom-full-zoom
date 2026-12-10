@@ -22,7 +22,7 @@ The built-in AvNav ScaleLine always stays in nm and shows values like 0.00 nm wh
 
 ## Installation
 
-1. Download `avnav-scalebar-double-uom-<version>.zip` from [Releases](../../releases).
+1. Download `avnav-scalebar-double-uom-<version>.zip` from [Releases](../../releases), under assets.
 2. AvNav main menu → **Plugins** → **Upload** → choose the zip.
 3. Main menu → **Layouts** → **Edit**. This edits the layout under "Current". For a system layout AvNav asks for a new name first.
 4. On the map page (edit mode): **On Map** (possibly under **More**) → **Add** → New Widget: **ScaleBar_km_m_nm_yd** → **Insert** → **Ok**.
