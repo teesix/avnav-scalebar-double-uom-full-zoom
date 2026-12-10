@@ -31,6 +31,15 @@ The built-in AvNav ScaleLine always stays in nm and shows values like 0.00 nm wh
 
 To update, upload a newer zip over the old one.
 
+**Same on every platform.** These steps are identical on Android (app), Raspberry Pi (AvNav image or OpenPlotter), Linux and Windows, with the same zip. The only difference is where you upload from:
+
+| Platform | Upload from | Reload |
+| --- | --- | --- |
+| Android | the AvNav app itself, with the zip on the phone or tablet | restart the app if needed |
+| Raspberry Pi, Linux, Windows | a browser connected to that AvNav server (e.g. `http://<ip>:8080`), with the zip on the device running the browser | refresh the page if needed |
+
+"AvNav in the browser" is not a separate platform: install the plugin once on the server and every browser connected to it has it. Display Settings (step 6) are per device or browser. Plugin folders per platform: [manual](docs/MANUAL.md#installing-per-platform).
+
 ## Settings
 
 | Setting | Default | Meaning |

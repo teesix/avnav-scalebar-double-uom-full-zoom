@@ -4,7 +4,7 @@ Version 1.0.0 · 9 December 2026 · [Nederlands](HANDLEIDING.md) · [Deutsch](HA
 
 ## Introduction
 
-The scale bar plugin draws a scale on the AvNav chart that is correct at every zoom level. It works with AvNav release 20261102 and newer. It has been tested on Android and should also work on Raspberry Pi, Linux and Windows (not tested).
+The scale bar plugin draws a scale on the AvNav chart that is correct at every zoom level. It works with AvNav release 20261102 and newer. It has been tested on Android and should also work on Raspberry Pi, Linux and Windows (not tested). Installation is the same on all platforms, see [Installing per platform](#installing-per-platform).
 
 - **Top: metric.** Distances in km, and in m as soon as the bar is shorter than 1 km.
 - **Bottom: nautical.** Distances in nm, and in yards (yd) as soon as the bar is shorter than 0.1 nm.
@@ -25,11 +25,32 @@ You need AvNav 20261102 or newer. From that version on, plugins can be installed
 | `avnav-scalebar-double-uom-1.0.0.zip` | The plugin. You upload this in AvNav. Download it from [Releases](../../../releases). |
 | [`legacy/scalebar-user.js`](../legacy/scalebar-user.js) | Only for older AvNav versions without zip plugins (see Troubleshooting). |
 
-The zip contains one folder, `scalebar-double-uom`, with `plugin.mjs` (the code) and `plugin.json` (version and description). You do not need to unpack the zip. Put it on your phone, for example in Downloads.
+The zip contains one folder, `scalebar-double-uom`, with `plugin.mjs` (the code) and `plugin.json` (version and description). You do not need to unpack the zip. Put it on the device you upload from: for the Android app the phone or tablet itself, for a Pi, Linux or Windows the device whose browser you use. See [Installing per platform](#installing-per-platform).
 
 In AvNav the plugin is called `user-scalebar-double-uom`. The widget you place on the chart is called `ScaleBar_km_m_nm_yd`.
 
 Plugins on Android may only contain JavaScript and CSS, no Python, because there is no Python server on Android. This plugin only uses JavaScript.
+
+## Installing per platform
+
+**Installation is the same on every platform:** main menu → **Plugins** → **Upload** → choose the zip. There is one zip for all platforms, because the plugin only contains JavaScript (no Python). The steps after that (own layout, widget on the chart, save, old scale off) are the same everywhere too. There are only two differences: which device you upload from, and how you reload AvNav afterwards.
+
+| Platform | Where you upload | Reload after uploading | Folder where AvNav puts the plugin | Tested |
+| --- | --- | --- | --- | --- |
+| Android (AvNav app) | In the app itself. Put the zip on the phone or tablet first, for example in Downloads. | Close and restart the app | App working directory, subfolder `plugins`. With Internal Storage (default) a file manager cannot reach it. With External Storage: `Android/data/de.wellenvogel.avnav.main/files/plugins` | yes |
+| Raspberry Pi with AvNav image | In a browser on a device connected to the Pi, for example `http://<pi-ip-address>:8080`, or in Firefox on the Pi's own screen. The zip must be on the device that runs that browser. | Refresh the page | `/home/pi/avnav/data/plugins` | no |
+| Raspberry Pi with OpenPlotter | Same: browser to the Pi, default port 8080 | Refresh the page | AvNav data directory (the folder with `avnav_server.xml`), subfolder `plugins` | no |
+| Linux (package, `avnavservice`) | Browser on the same computer (`http://localhost:8080`) or on another device in the network | Refresh the page | `~/avnav/plugins` | no |
+| Windows (`avnavservice`) | Browser; the AvNav icon in the notification area → **Open** opens it | Refresh the page | `C:\Users\<name>\AvNav\plugins` (the AvNav folder in your user profile) | no |
+
+**What about "AvNav in the browser"?** That is not a separate platform. A browser always shows the AvNav of a server: a Raspberry Pi, a Linux or a Windows computer. You install the plugin once on that server, and every browser connected to it gets it automatically: phone, tablet, laptop or the screen on board. There is nothing to install per device.
+
+- **Layouts are stored on the server.** With a Pi, Linux or Windows your layout is saved on that computer. Every device that chooses that layout gets the same scale bar. On Android the layout is stored in the app.
+- **Display Settings are per device.** Uncheck Show ScaleLine on every device or in every browser where you don't want the old scale.
+- **Manual install** (Pi, Linux, Windows, or Android with External Storage) also works: unpack the zip into the `plugins` folder above, so that `plugins/scalebar-double-uom/plugin.mjs` exists, and restart AvNav. Uploading via Plugins → Upload is easier and does the same.
+- **Debian packages** (system plugins) are not needed. They are meant for plugins with Python code.
+
+Source: the AvNav documentation on [plugins](https://github.com/wellenvogel/avnav/blob/master/newDoc/docs/en/special/plugins.md), [Android](https://github.com/wellenvogel/avnav/blob/master/newDoc/docs/en/installation/android.md), [Raspberry Pi](https://github.com/wellenvogel/avnav/blob/master/newDoc/docs/en/installation/raspberry.md), [Linux](https://github.com/wellenvogel/avnav/blob/master/newDoc/docs/en/installation/linux.md) and [Windows](https://github.com/wellenvogel/avnav/blob/master/newDoc/docs/en/installation/windows.md). Notice anything odd on a platform? Please report it via [Issues](../../../issues).
 
 ## Installation step by step
 
@@ -39,7 +60,7 @@ Installation has five steps: upload the plugin, create your own layout, put the 
 
 1. Open the main menu and choose **Plugins**.
 2. Tap **Upload** and choose `avnav-scalebar-double-uom-1.0.0.zip`.
-3. `user-scalebar-double-uom` appears in the list. AvNav loads the plugin automatically. Restart the app to be sure if the widget is not in the list later.
+3. `user-scalebar-double-uom` appears in the list. AvNav loads the plugin automatically. If the widget is not in the list later, restart the app (Android) or refresh the page in the browser (Pi, Linux, Windows).
 
 ### Step 2: create your own layout (once)
 
@@ -147,10 +168,10 @@ The new widget starts with the default values, including Position auto.
 
 ### Updating to a new version
 
-1. Download the new zip from [Releases](../../../releases) and put it on your phone. The version number is in the file name, for example `avnav-scalebar-double-uom-1.0.1.zip`.
+1. Download the new zip from [Releases](../../../releases) and put it on the device you upload from (see [Installing per platform](#installing-per-platform)). The version number is in the file name, for example `avnav-scalebar-double-uom-1.0.1.zip`.
 2. In the main menu go to **Plugins** and tap **Upload**. Choose the new zip.
 3. Does AvNav ask whether the existing plugin may be overwritten? Confirm. The folder in the zip is always called `scalebar-double-uom`, so AvNav recognises it as the same plugin.
-4. AvNav loads the new code automatically. Sometimes AvNav says you should reload the app soon. Restart the app then.
+4. AvNav loads the new code automatically. Sometimes AvNav says you should reload the app soon. Then restart the app (Android) or refresh the page (browser).
 
 Check the version by tapping `user-scalebar-double-uom` on the Plugins page. The version is also in `plugin.json` in the zip.
 
@@ -170,25 +191,6 @@ The widget stays in your layout, but is not drawn while the plugin is disabled.
 3. Want the old scale back? Check Show ScaleLine again in Display Settings → Map.
 
 In the same dialog you can also download the plugin as a zip again, for example as a backup.
-
-## Other platforms: Raspberry Pi, Linux and Windows
-
-According to the AvNav documentation the same zip works on all platforms, because it only contains JavaScript. No separate plugin is needed. **Note: the plugin has only been tested on Android. It has not been tested on Raspberry Pi, Linux and Windows.**
-
-| | Android | Raspberry Pi, Linux, Windows |
-| --- | --- | --- |
-| Same zip | yes | yes |
-| Tested | yes | no |
-| Install | Plugins → Upload | Plugins → Upload, from the browser on any device connected to the server |
-| Where the plugin goes | AvNav working directory, subfolder plugins | AvNav data directory, subfolder plugins (on the Pi: `/home/pi/avnav/data/plugins/scalebar-double-uom`) |
-| Layout, widget and settings | as in this manual | as in this manual |
-
-- **Manual install (Pi and Linux):** you can also unpack the zip yourself into the `plugins` subfolder of the data directory. Then the folder `scalebar-double-uom` contains `plugin.mjs` and `plugin.json`. Restart AvNav afterwards.
-- **Layouts are stored on the server.** On a Pi your layout is saved on the Pi. All devices that choose that layout get the same scale bar.
-- **Display Settings are per device.** Uncheck Show ScaleLine on every device where you don't want the old scale.
-- **Debian packages** (system plugins) are not needed. They are meant for plugins with Python code.
-
-Do you see anything odd on one of these platforms? Please report it via [Issues](../../../issues).
 
 ## Troubleshooting
 
