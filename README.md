@@ -55,6 +55,7 @@ To update, upload a newer zip over the old one.
 | Color | black | Day color of bars and text (night mode uses red) |
 | Bar thickness (px) | 3 | 1 to 20 |
 | Font size (px) | 13 | Label size |
+| Over hidden buttons | on | right positions: move over the place of auto-hidden buttons (on) or keep clear (off) |
 | Background | transparent | transparent (light halo) or box |
 
 The bar is hidden while AvNav's "Show User/Plugin objects" (Display Settings → Map) is off.

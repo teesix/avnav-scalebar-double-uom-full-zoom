@@ -1,6 +1,6 @@
 # Handbuch zum Maßstabsleisten-Plugin für AvNav
 
-Plugin-Version 1.0.0 · Handbuch v0.14 · 11. Dezember 2026
+Plugin-Version 1.1.0 · Handbuch v0.15 · 13. Dezember 2026
 
 Dieses Handbuch gibt es auch auf Niederländisch (Nederlands) und Englisch (English). Alle Sprachversionen stehen im [docs-Ordner](https://github.com/teesix/avnav-scalebar-double-uom-full-zoom/tree/main/docs).
 
@@ -309,6 +309,7 @@ Die Einstellungen stehen im Fenster des Widgets. Bei der Installation kommen Sie
 | Color | Farbauswahl | schwarz | Die Farbe von Leisten und Text am Tag. Im Nachtmodus verwendet AvNav Rot. |
 | Bar thickness (px) | 1 bis 20 | 3 | Die Dicke jeder Leiste. |
 | Font size (px) | Zahl | 13 | Die Textgröße der Entfernungen. |
+| Over hidden buttons | on, off | on | Nur für die rechten Positionen. On: Wenn AvNav die Knöpfe ausblendet (Display Settings → auto hide buttons on NavPage), rückt die Leiste nach rechts, über den Platz der Knöpfe. Sie können dort weiterhin tippen, um die Knöpfe zurückzuholen, denn Tipps gehen durch die Leiste hindurch. Off: Die Leiste bleibt links von der Knopfleiste. Mit „float map behind buttons“ bleiben sichtbare Knöpfe immer frei. |
 | Background | transparent, box | transparent | Transparent: kein Hintergrund, mit einem dünnen hellen Rand um Text und Leiste. Box: ein heller, halbtransparenter Hintergrund. |
 
 Widgets wie RTE oder die Uhr können auf der Karte liegen. Bei Position auto findet die Leiste die freie Ecke daneben von selbst. Bei den anderen Positionen zählen die Abstände vom Rand der Karte.
@@ -424,6 +425,7 @@ Die Maßstabsleiste ist ein AvNav-Map-Widget. AvNav ruft es bei jedem Neuzeichne
 
 | Version | Änderungen |
 | --- | --- |
+| 1.1.0 (13. Dezember 2026) | Neue Einstellung Over hidden buttons. Rechte Positionen halten Knöpfe über der Karte frei. |
 | 1.0.0 (9. Dezember 2026) | Neue Namen: Plugin scalebar-double-uom, Widget ScaleBar_km_m_nm_yd. Englische Einstellungen mit Hilfetexten. Position auto neben den Widget-Panels. Einstellbarer Wechsel zu m und yd, Farbe und Dicke. Folgt dem AvNav-Schalter Show User/Plugin objects. |
 | 20261208.3 | Standardmäßig transparent mit hellem Rand; Einstellung Hintergrund; Standard offsetX 150 und offsetY 20. |
 | 20261208.2 | Dünne Leisten aneinander; Teilstriche bei 0, in der Mitte und am Ende; km oben und nm darunter; Yards als Standard. |

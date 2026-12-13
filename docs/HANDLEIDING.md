@@ -1,6 +1,6 @@
 # Handleiding schaalbalk-plugin voor AvNav
 
-Plugin versie 1.0.0 · handleiding v0.14 · 11 december 2026
+Plugin versie 1.1.0 · handleiding v0.15 · 13 december 2026
 
 Deze handleiding is er ook in het Engels (English) en het Duits (Deutsch). Alle taalversies staan in de [map docs](https://github.com/teesix/avnav-scalebar-double-uom-full-zoom/tree/main/docs).
 
@@ -309,6 +309,7 @@ De instellingen staan in het venster van de widget. Bij de installatie kom je da
 | Color | kleurkiezer | zwart | De kleur van de balken en de tekst overdag. In nachtmodus gebruikt AvNav rood. |
 | Bar thickness (px) | 1 tot 20 | 3 | De dikte van elke balk. |
 | Font size (px) | getal | 13 | De tekstgrootte van de afstanden. |
+| Over hidden buttons | on, off | on | Alleen voor de posities rechts. On: als AvNav de knoppen verbergt (Display Settings → auto hide buttons on NavPage), schuift de balk naar rechts, over de plek van de knoppen. Je kunt daar nog steeds tikken om de knoppen terug te halen, want tikken gaat door de balk heen. Off: de balk blijft links van de knoppenbalk. Met "float map behind buttons" blijven zichtbare knoppen altijd vrij. |
 | Background | transparent, box | transparent | Transparent: geen achtergrond, met een dun licht randje om tekst en balk. Box: een lichte, half doorzichtige achtergrond. |
 
 Widgets zoals RTE of de klok kunnen over de kaart liggen. Met position auto zoekt de balk zelf de vrije hoek ernaast. Bij de andere posities tellen de afstanden vanaf de rand van de kaart.
@@ -424,6 +425,7 @@ De schaalbalk is een AvNav map widget. AvNav roept hem aan bij elke hertekening 
 
 | Versie | Wijzigingen |
 | --- | --- |
+| 1.1.0 (13 december 2026) | Nieuwe instelling Over hidden buttons. Posities rechts blijven vrij van knoppen die over de kaart liggen. |
 | 1.0.0 (9 december 2026) | Nieuwe namen: plugin scalebar-double-uom, widget ScaleBar_km_m_nm_yd. Engelse instellingen met uitleg. Positie auto naast de widget-panelen. Instelbare omschakeling naar m en yd, kleur en dikte. Volgt de AvNav-schakelaar Show User/Plugin objects. |
 | 20261208.3 | Standaard transparant met een licht randje; instelling background; standaard offsetX 150 en offsetY 20. |
 | 20261208.2 | Dunne balken tegen elkaar; streepjes bij 0, halverwege en aan het eind; km boven en nm onder; yards als standaard. |

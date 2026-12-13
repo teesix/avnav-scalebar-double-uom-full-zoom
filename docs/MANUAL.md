@@ -1,6 +1,6 @@
 # Scale bar plugin manual for AvNav
 
-Plugin version 1.0.0 · manual v0.14 · 11 December 2026
+Plugin version 1.1.0 · manual v0.15 · 13 December 2026
 
 This manual is also available in Dutch (Nederlands) and German (Deutsch). All language versions are in the [docs folder](https://github.com/teesix/avnav-scalebar-double-uom-full-zoom/tree/main/docs).
 
@@ -307,6 +307,7 @@ The settings are in the widget's window. During installation you get there in st
 | Color | colour picker | black | The colour of the bars and text in daytime. In night mode AvNav uses red. |
 | Bar thickness (px) | 1 to 20 | 3 | The thickness of each bar. |
 | Font size (px) | number | 13 | The text size of the distances. |
+| Over hidden buttons | on, off | on | Only for the right positions. On: when AvNav hides its buttons (Display Settings → auto hide buttons on NavPage), the bar moves right, over the place of the buttons. You can still tap there to bring the buttons back, because taps go through the bar. Off: the bar stays left of the button bar. With "float map behind buttons", visible buttons are always kept clear. |
 | Background | transparent, box | transparent | Transparent: no background, with a thin light outline around text and bar. Box: a light, semi-transparent background. |
 
 Widgets such as RTE or the clock can lie on top of the chart. With position auto the bar finds the free corner next to them by itself. With the other positions the distances count from the edge of the chart.
@@ -422,6 +423,7 @@ The scale bar is an AvNav map widget. AvNav calls it on every redraw of the char
 
 | Version | Changes |
 | --- | --- |
+| 1.1.0 (13 December 2026) | New setting Over hidden buttons. Right positions keep clear of buttons that lie over the map. |
 | 1.0.0 (9 December 2026) | New names: plugin scalebar-double-uom, widget ScaleBar_km_m_nm_yd. English settings with help texts. Position auto next to the widget panels. Configurable switch to m and yd, colour and thickness. Follows the AvNav switch Show User/Plugin objects. |
 | 20261208.3 | Transparent by default with a light outline; background setting; default offsetX 150 and offsetY 20. |
 | 20261208.2 | Thin bars against each other; ticks at 0, halfway and at the end; km on top and nm below; yards as default. |

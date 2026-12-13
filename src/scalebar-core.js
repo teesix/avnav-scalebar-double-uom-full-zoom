@@ -126,6 +126,45 @@ function autoCorner(vp) {
 }
 
 /**
+ * width (CSS px) of the AvNav button bar that lies over the right side of the map.
+ *  - visible button bar over the map (setting "float map behind buttons"): always kept free
+ *  - hidden button bar (auto hide buttons): the shade strip that brings the buttons back;
+ *    kept free only if overButtons is off. The bar never takes clicks (pointer-events none),
+ *    so the strip stays usable below it.
+ *  - overlay buttons on the map (bottom right, e.g. while measuring): kept free for bottom positions
+ */
+function rightInset(vp, overButtons, isBottom) {
+    var v = vp.getBoundingClientRect();
+    var inset = 0;
+    function check(el) {
+        if (!el || el.offsetParent === null) return;
+        var r = el.getBoundingClientRect();
+        if (r.width < 1 || r.height < 1) return;
+        if (r.right < v.right - 2 || r.left >= v.right || r.left < v.left + v.width / 2) return;
+        if (r.bottom <= v.top || r.top >= v.bottom) return;
+        inset = Math.max(inset, v.right - r.left);
+    }
+    var i, list = document.querySelectorAll('.buttonContainer');
+    for (i = 0; i < list.length; i++) {
+        var el = list[i];
+        if (el.classList.contains('overlayContainer')) {
+            if (isBottom) check(el);
+        } else if (!el.classList.contains('buttonsHidden')) {
+            check(el);
+        }
+    }
+    if (!overButtons) {
+        list = document.querySelectorAll('.buttonShade');
+        for (i = 0; i < list.length; i++) check(list[i]);
+    }
+    return Math.round(inset);
+}
+
+function isOn(v) {
+    return !(v === false || v === 'off' || v === 'false' || v === 'no');
+}
+
+/**
  * draw the bars, touching each other:
  *  - top bar (metric): ticks and labels above
  *  - bottom bar (nautical): ticks and labels below
@@ -266,6 +305,13 @@ var scaleBarWidget = {
             if (!on) el.style.display = 'none';
             if (on && !self.sbLayerOn && self.triggerRender) self.triggerRender();
             self.sbLayerOn = on;
+            // buttons hidden or shown: redraw if the free space on the right changed
+            if (on && self.sbInset !== undefined && self.triggerRender) {
+                var vp = findViewport();
+                if (vp && rightInset(vp, self.sbOver, self.sbPos.indexOf('bottom') >= 0) !== self.sbInset) {
+                    self.triggerRender();
+                }
+            }
         }, 1000);
     },
     finalizeFunction: function () {
@@ -299,7 +345,8 @@ var scaleBarWidget = {
             left = c.left + offX;
             bottom = c.bottom + offY;
         } else {
-            if (pos.indexOf('left') >= 0) left = offX; else right = offX;
+            if (pos.indexOf('left') >= 0) left = offX;
+            else right = offX + rightInset(vp, isOn(props.overButtons), pos.indexOf('bottom') >= 0);
             if (pos.indexOf('bottom') >= 0) bottom = offY; else top = offY;
         }
 
@@ -339,6 +386,9 @@ var scaleBarWidget = {
         if (left !== undefined) el.style.left = left + 'px'; else el.style.right = right + 'px';
         if (bottom !== undefined) el.style.bottom = bottom + 'px'; else el.style.top = top + 'px';
         el.style.display = '';
+        this.sbPos = pos;
+        this.sbOver = isOn(props.overButtons);
+        this.sbInset = (right !== undefined) ? right - offX : undefined;
     }
 };
 
@@ -399,6 +449,14 @@ var scaleBarParameters = {
     fontSize: {
         type: 'NUMBER', displayName: 'Font size (px)', default: 13,
         description: 'Size of the distance labels.'
+    },
+    overButtons: {
+        type: 'SELECT', displayName: 'Over hidden buttons', default: 'on',
+        list: [
+            {name: 'on (use the space of hidden buttons)', value: 'on'},
+            {name: 'off (keep clear of the button bar)', value: 'off'}
+        ],
+        description: 'Only for the right positions. On: when AvNav hides the buttons (auto hide buttons), the bar moves right over their place. Taps still go through the bar, so the buttons can always be brought back. Off: the bar stays left of the button area. A visible button bar over the map is always kept clear.'
     },
     background: {
         type: 'SELECT', displayName: 'Background', default: 'transparent',
