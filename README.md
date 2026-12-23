@@ -48,7 +48,8 @@ To update, upload a newer zip over the old one.
 | Position | auto | auto, bottom left, bottom right, top left, top right |
 | Side distance (px) | 10 | Distance to the side edge (auto: extra distance to the left widget panel) |
 | Top/bottom distance (px) | 10 | Distance to the top/bottom edge (auto: extra distance above the bottom widgets) |
-| Max bar length (px) | 180 | Maximum length of the longest bar |
+| Max bar length in | px | Unit of the next setting: pixels, or percent of the map width |
+| Max bar length | 180 | Maximum length of the longest bar (px; or 5 to 100 with %, e.g. 40 fits on a phone too) |
 | Switch km to m at (m) | 999 | Top bar shows meters up to this length |
 | Switch nm to yd/ft below (nm) | 0.1 | Bottom bar shows yd/ft below this length |
 | Small nautical unit | yd | yd or ft |

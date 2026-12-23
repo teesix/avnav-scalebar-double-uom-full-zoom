@@ -1,6 +1,6 @@
 # Handleiding schaalbalk-plugin voor AvNav
 
-Plugin versie 1.0.0 · handleiding v0.14 · 11 december 2026
+Plugin versie 1.1.0 · handleiding v0.15 · 23 december 2026
 
 Deze handleiding is er ook in het Engels (English) en het Duits (Deutsch). Alle taalversies staan in de [map docs](https://github.com/teesix/avnav-scalebar-double-uom-full-zoom/tree/main/docs).
 
@@ -24,7 +24,7 @@ Je hebt AvNav 20261102 of nieuwer nodig. Pas vanaf die versie kunnen plugins als
 
 | Bestand | Waarvoor |
 | --- | --- |
-| `avnav-scalebar-double-uom-1.0.0.zip` | De plugin. Deze upload je in AvNav. Te downloaden op de [Releases-pagina](https://github.com/teesix/avnav-scalebar-double-uom-full-zoom/releases), onder het kopje **Assets**. |
+| `avnav-scalebar-double-uom-1.1.0.zip` | De plugin. Deze upload je in AvNav. Te downloaden op de [Releases-pagina](https://github.com/teesix/avnav-scalebar-double-uom-full-zoom/releases), onder het kopje **Assets**. |
 | [`legacy/scalebar-user.js`](https://github.com/teesix/avnav-scalebar-double-uom-full-zoom/blob/main/legacy/scalebar-user.js) | Alleen voor oudere AvNav-versies zonder zip-plugins (zie Problemen oplossen). |
 
 In de zip zit één map, `scalebar-double-uom`, met daarin `plugin.mjs` (de code) en `plugin.json` (versie en omschrijving). Pak de zip niet uit! Let op dat je bestandsbeheer-app dat ook niet doet (zie **stap 1**). Zet hem op het apparaat waarmee je uploadt: bij de Android-app de telefoon of tablet zelf, bij een Pi, Linux of Windows het apparaat waarop je de browser gebruikt. Zie **Installeren per platform**.
@@ -37,7 +37,7 @@ Plugins op Android mogen alleen JavaScript en CSS bevatten, geen Python. Op Andr
 
 Voor wie AvNav al kent. Alle stappen staan erin, zonder uitleg. Wil je weten wat je doet en waarom, gebruik dan de **uitgebreide installatie**.
 
-1. Download `avnav-scalebar-double-uom-1.0.0.zip` (of de nieuwere versie) van de [Releases-pagina](https://github.com/teesix/avnav-scalebar-double-uom-full-zoom/releases) (onder **Assets**) op het apparaat waarmee je AvNav bedient. Pak de zip niet uit! Let op dat je bestandsbeheer-app dat ook niet doet.
+1. Download `avnav-scalebar-double-uom-1.1.0.zip` (of de nieuwere versie) van de [Releases-pagina](https://github.com/teesix/avnav-scalebar-double-uom-full-zoom/releases) (onder **Assets**) op het apparaat waarmee je AvNav bedient. Pak de zip niet uit! Let op dat je bestandsbeheer-app dat ook niet doet.
 2. **Menu** → **Plugins** → **Upload** → kies de zip.
 3. **Menu** → **Layouts** → **Edit** (de knop in de knoppenbalk).
    - Is Current een `system.`-layout? Typ een eigen naam zonder punt, bijvoorbeeld `mijn_layout`, en tik op **Ok**. AvNav maakt de kopie `user.mijn_layout`.
@@ -67,7 +67,7 @@ AvNav installeert een plugin uit één zip-bestand. Dat bestand moet op het appa
 
 1. Open op dat apparaat de Releases-pagina van deze plugin:
    https://github.com/teesix/avnav-scalebar-double-uom-full-zoom/releases
-2. Kijk bij de bovenste versie op de pagina (dat is de nieuwste, ook als er "Pre-release" bij staat) onder het kopje **Assets** en tik op `avnav-scalebar-double-uom-1.0.0.zip` (of de nieuwere versie).
+2. Kijk bij de bovenste versie op de pagina (dat is de nieuwste, ook als er "Pre-release" bij staat) onder het kopje **Assets** en tik op `avnav-scalebar-double-uom-1.1.0.zip` (of de nieuwere versie).
 
    ![Releases-pagina met de zip onder Assets](plaatjes/S00a-releases-assets.png)
 
@@ -101,7 +101,7 @@ Gebruik je AvNav op een Raspberry Pi, Linux of Windows via een browser? Dan down
 
    ![Plugins-pagina met de knop Upload](plaatjes/S02-plugins-upload.png)
 
-4. Het venster om een bestand te kiezen opent. Ga naar **Downloads** en tik op `avnav-scalebar-double-uom-1.0.0.zip` (of de nieuwere versie).
+4. Het venster om een bestand te kiezen opent. Ga naar **Downloads** en tik op `avnav-scalebar-double-uom-1.1.0.zip` (of de nieuwere versie).
 
    ![Bestand kiezen in Downloads](plaatjes/S03-bestand-kiezen.png)
 
@@ -302,7 +302,8 @@ De instellingen staan in het venster van de widget. Bij de installatie kom je da
 | Position | auto, bottom left, bottom right, top left, top right | auto | De hoek van de kaart. Bij auto staat de balk linksonder, rechts van het linker widget-paneel en boven de onderste rij widgets. |
 | Side distance (px) | getal | 10 | De afstand tot de linker- of rechterrand. Bij auto is het de extra afstand tot het linker paneel. |
 | Top/bottom distance (px) | getal | 10 | De afstand tot de boven- of onderrand. Bij auto is het de extra afstand boven de onderste widgets. |
-| Max bar length (px) | getal, minimaal 60 | 180 | De maximale lengte van de langste balk op het scherm in pixels. De werkelijke lengte ligt tussen ongeveer 40% en 100% hiervan, omdat de plugin altijd een ronde schaalafstand kiest. |
+| Max bar length in | pixels (px) of procent van de kaartbreedte (%) | px | De eenheid van de volgende instelling. Met % past de balk zich aan het scherm aan; 40 past op een telefoon én op een laptop. Wie al een lengte in pixels had ingesteld, houdt die: de eenheid staat dan op px. |
+| Max bar length | getal | 180 | De maximale lengte van de langste balk op het scherm, in de eenheid hierboven (px: minimaal 60; %: 5 tot 100). Nooit korter dan 60 pixels. De werkelijke lengte ligt tussen ongeveer 40% en 100% hiervan, omdat de plugin altijd een ronde schaalafstand kiest. |
 | Switch km to m at (m) | getal | 999 | De bovenste balk toont meters zolang hij niet langer is dan dit aantal meter. Bij 999 springt hij vanaf 1 km naar km. |
 | Switch nm to yd/ft below (nm) | getal met decimalen | 0,1 | De onderste balk toont yards of feet als hij korter is dan dit aantal zeemijl. 0,1 nm is ongeveer 200 yd; dat is ook één kabellengte (cable). |
 | Small nautical unit | yards (yd), feet (ft) | yd | De eenheid van de onderste balk onder de omschakelwaarde. |
@@ -424,6 +425,7 @@ De schaalbalk is een AvNav map widget. AvNav roept hem aan bij elke hertekening 
 
 | Versie | Wijzigingen |
 | --- | --- |
+| 1.1.0 (23 december 2026) | Maximale balklengte in pixels of in procent van de kaartbreedte (instelling "Max bar length in"). Een bestaande lengte in pixels blijft gelden. |
 | 1.0.0 (9 december 2026) | Nieuwe namen: plugin scalebar-double-uom, widget ScaleBar_km_m_nm_yd. Engelse instellingen met uitleg. Positie auto naast de widget-panelen. Instelbare omschakeling naar m en yd, kleur en dikte. Volgt de AvNav-schakelaar Show User/Plugin objects. |
 | 20261208.3 | Standaard transparant met een licht randje; instelling background; standaard offsetX 150 en offsetY 20. |
 | 20261208.2 | Dunne balken tegen elkaar; streepjes bij 0, halverwege en aan het eind; km boven en nm onder; yards als standaard. |

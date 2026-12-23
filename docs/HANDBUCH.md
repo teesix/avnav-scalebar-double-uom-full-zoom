@@ -1,6 +1,6 @@
 # Handbuch zum Maßstabsleisten-Plugin für AvNav
 
-Plugin-Version 1.0.0 · Handbuch v0.14 · 11. Dezember 2026
+Plugin-Version 1.1.0 · Handbuch v0.15 · 23. Dezember 2026
 
 Dieses Handbuch gibt es auch auf Niederländisch (Nederlands) und Englisch (English). Alle Sprachversionen stehen im [docs-Ordner](https://github.com/teesix/avnav-scalebar-double-uom-full-zoom/tree/main/docs).
 
@@ -26,7 +26,7 @@ Sie brauchen AvNav 20261102 oder neuer. Erst ab dieser Version lassen sich Plugi
 
 | Datei | Zweck |
 | --- | --- |
-| `avnav-scalebar-double-uom-1.0.0.zip` | Das Plugin. Diese Datei laden Sie in AvNav hoch. Sie laden sie von der [Releases-Seite](https://github.com/teesix/avnav-scalebar-double-uom-full-zoom/releases) herunter, unter der Überschrift **Assets**. |
+| `avnav-scalebar-double-uom-1.1.0.zip` | Das Plugin. Diese Datei laden Sie in AvNav hoch. Sie laden sie von der [Releases-Seite](https://github.com/teesix/avnav-scalebar-double-uom-full-zoom/releases) herunter, unter der Überschrift **Assets**. |
 | [`legacy/scalebar-user.js`](https://github.com/teesix/avnav-scalebar-double-uom-full-zoom/blob/main/legacy/scalebar-user.js) | Nur für ältere AvNav-Versionen ohne Zip-Plugins (siehe Fehlerbehebung). |
 
 Das Zip enthält einen Ordner, `scalebar-double-uom`, mit `plugin.mjs` (dem Code) und `plugin.json` (Version und Beschreibung). Entpacken Sie es nicht! Achten Sie auch darauf, dass Ihre Dateimanager-App es nicht entpackt (siehe **Schritt 1**). Legen Sie es auf das Gerät, von dem Sie hochladen: bei der Android-App das Telefon oder Tablet selbst, bei Pi, Linux oder Windows das Gerät, auf dem Sie den Browser verwenden. Siehe **Installation je Plattform**.
@@ -39,7 +39,7 @@ Plugins unter Android dürfen nur JavaScript und CSS enthalten, kein Python, wei
 
 Für alle, die AvNav schon kennen. Alle Schritte sind enthalten, ohne Erklärung. Wenn Sie wissen möchten, was Sie tun und warum, verwenden Sie die **ausführliche Installation**.
 
-1. Laden Sie `avnav-scalebar-double-uom-1.0.0.zip` (oder die neuere Version) von der [Releases-Seite](https://github.com/teesix/avnav-scalebar-double-uom-full-zoom/releases) (unter **Assets**) auf das Gerät herunter, mit dem Sie AvNav verwenden. Entpacken Sie es nicht! Achten Sie auch darauf, dass Ihre Dateimanager-App es nicht entpackt.
+1. Laden Sie `avnav-scalebar-double-uom-1.1.0.zip` (oder die neuere Version) von der [Releases-Seite](https://github.com/teesix/avnav-scalebar-double-uom-full-zoom/releases) (unter **Assets**) auf das Gerät herunter, mit dem Sie AvNav verwenden. Entpacken Sie es nicht! Achten Sie auch darauf, dass Ihre Dateimanager-App es nicht entpackt.
 2. **Menu** → **Plugins** → **Upload** → Zip auswählen.
 3. **Menu** → **Layouts** → **Edit** (die Taste in der Tastenleiste).
    - Ist Current ein `system.`-Layout? Geben Sie einen eigenen Namen ohne Punkt ein, zum Beispiel `mein_layout`, und tippen Sie auf **Ok**. AvNav legt die Kopie `user.mein_layout` an.
@@ -69,7 +69,7 @@ AvNav installiert ein Plugin aus einer Zip-Datei. Diese Datei muss auf dem Gerä
 
 1. Öffnen Sie auf diesem Gerät die Releases-Seite dieses Plugins:
    https://github.com/teesix/avnav-scalebar-double-uom-full-zoom/releases
-2. Schauen Sie bei der obersten Version auf der Seite (das ist die neueste, auch wenn dort „Pre-release“ steht) unter der Überschrift **Assets** und tippen Sie auf `avnav-scalebar-double-uom-1.0.0.zip` (oder die neuere Version).
+2. Schauen Sie bei der obersten Version auf der Seite (das ist die neueste, auch wenn dort „Pre-release“ steht) unter der Überschrift **Assets** und tippen Sie auf `avnav-scalebar-double-uom-1.1.0.zip` (oder die neuere Version).
 
    ![Releases-Seite mit dem Zip unter Assets](plaatjes/S00a-releases-assets.png)
 
@@ -103,7 +103,7 @@ Verwenden Sie AvNav auf einem Raspberry Pi, unter Linux oder Windows über einen
 
    ![Plugins-Seite mit der Taste Upload](plaatjes/S02-plugins-upload.png)
 
-4. Das Fenster zur Dateiauswahl öffnet sich. Gehen Sie zu **Downloads** und tippen Sie auf `avnav-scalebar-double-uom-1.0.0.zip` (oder die neuere Version).
+4. Das Fenster zur Dateiauswahl öffnet sich. Gehen Sie zu **Downloads** und tippen Sie auf `avnav-scalebar-double-uom-1.1.0.zip` (oder die neuere Version).
 
    ![Datei in Downloads auswählen](plaatjes/S03-bestand-kiezen.png)
 
@@ -302,7 +302,8 @@ Die Einstellungen stehen im Fenster des Widgets. Bei der Installation kommen Sie
 | Position | auto, bottom left, bottom right, top left, top right | auto | Die Ecke der Karte. Bei auto steht die Leiste unten links, rechts neben dem linken Widget-Panel und über der unteren Widget-Reihe. |
 | Side distance (px) | Zahl | 10 | Der Abstand zum linken oder rechten Rand. Bei auto ist es der zusätzliche Abstand zum linken Panel. |
 | Top/bottom distance (px) | Zahl | 10 | Der Abstand zum oberen oder unteren Rand. Bei auto ist es der zusätzliche Abstand über den unteren Widgets. |
-| Max bar length (px) | Zahl, mindestens 60 | 180 | Die maximale Länge der längsten Leiste auf dem Bildschirm in Pixeln. Die tatsächliche Länge liegt zwischen etwa 40 % und 100 % davon, weil das Plugin immer eine runde Maßstabsentfernung wählt. |
+| Max bar length in | Pixel (px) oder Prozent der Kartenbreite (%) | px | Die Einheit der nächsten Einstellung. Mit % passt sich die Leiste dem Bildschirm an; 40 passt auf ein Telefon und auf einen Laptop. Eine bereits in Pixeln eingestellte Länge bleibt erhalten: die Einheit steht dann auf px. |
+| Max bar length | Zahl | 180 | Die maximale Länge der längsten Leiste auf dem Bildschirm, in der Einheit darüber (px: mindestens 60; %: 5 bis 100). Nie kürzer als 60 Pixel. Die tatsächliche Länge liegt zwischen etwa 40 % und 100 % davon, weil das Plugin immer eine runde Maßstabsentfernung wählt. |
 | Switch km to m at (m) | Zahl | 999 | Die obere Leiste zeigt Meter, solange sie nicht länger als diese Zahl Meter ist. Bei 999 wechselt sie ab 1 km zu km. |
 | Switch nm to yd/ft below (nm) | Dezimalzahl | 0.1 | Die untere Leiste zeigt Yards oder Fuß, wenn sie kürzer als diese Zahl Seemeilen ist. 0,1 sm sind etwa 200 yd; das ist auch eine Kabellänge. |
 | Small nautical unit | yards (yd), feet (ft) | yd | Die Einheit der unteren Leiste unterhalb des Umschaltwerts. |
@@ -424,6 +425,7 @@ Die Maßstabsleiste ist ein AvNav-Map-Widget. AvNav ruft es bei jedem Neuzeichne
 
 | Version | Änderungen |
 | --- | --- |
+| 1.1.0 (23. Dezember 2026) | Maximale Leistenlänge in Pixeln oder in Prozent der Kartenbreite (Einstellung "Max bar length in"). Eine bestehende Länge in Pixeln bleibt erhalten. |
 | 1.0.0 (9. Dezember 2026) | Neue Namen: Plugin scalebar-double-uom, Widget ScaleBar_km_m_nm_yd. Englische Einstellungen mit Hilfetexten. Position auto neben den Widget-Panels. Einstellbarer Wechsel zu m und yd, Farbe und Dicke. Folgt dem AvNav-Schalter Show User/Plugin objects. |
 | 20261208.3 | Standardmäßig transparent mit hellem Rand; Einstellung Hintergrund; Standard offsetX 150 und offsetY 20. |
 | 20261208.2 | Dünne Leisten aneinander; Teilstriche bei 0, in der Mitte und am Ende; km oben und nm darunter; Yards als Standard. |

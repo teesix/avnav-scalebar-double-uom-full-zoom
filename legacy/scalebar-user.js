@@ -1,4 +1,4 @@
-/* AvNav scalebar 1.0.0 - paste at the end of user.js (only for AvNav versions without zip plugins) */
+/* AvNav scalebar 1.1.0 - paste at the end of user.js (only for AvNav versions without zip plugins) */
 (function () {
 /*
  * AvNav scalebar - zoom proof scale bar
@@ -45,6 +45,18 @@ function fmtNumber(v) {
 function num(v, def) {
     var n = parseFloat(v);
     return isFinite(n) ? n : def;
+}
+
+/**
+ * max bar length in CSS px.
+ * props.maxWidthUnit 'px' (default; also for settings saved before 1.1.0, which have no unit) or '%' of mapWidth.
+ */
+function maxBarPx(props, mapWidth) {
+    if (props.maxWidthUnit === '%') {
+        var pct = Math.min(100, Math.max(5, num(props.maxWidth, 40)));
+        return Math.max(60, Math.round(mapWidth * pct / 100));
+    }
+    return Math.max(60, num(props.maxWidth, 180));
 }
 
 /**
@@ -292,7 +304,8 @@ var scaleBarWidget = {
         var pos = normPosition(props.position);
         var offX = num(props.offsetX, 10);
         var offY = num(props.offsetY, 10);
-        var maxPx = Math.max(60, num(props.maxWidth, 180));
+        // max length: in px (default, as before) or as a percentage of the map width
+        var maxPx = maxBarPx(props, vp.clientWidth || cw / dpr);
 
         // where the bar sits, in CSS px from the viewport edges
         var left, right, top, bottom;
@@ -373,9 +386,14 @@ var scaleBarParameters = {
         type: 'NUMBER', displayName: 'Top/bottom distance (px)', default: 10,
         description: 'Distance to the top or bottom edge. With "auto": extra distance above the bottom widgets.'
     },
+    maxWidthUnit: {
+        type: 'SELECT', displayName: 'Max bar length in', default: 'px',
+        list: [{name: 'pixels (px)', value: 'px'}, {name: 'percent of map width (%)', value: '%'}],
+        description: 'Unit of "Max bar length". With % the bar adapts to the screen, e.g. 40 fits on a phone and on a laptop.'
+    },
     maxWidth: {
-        type: 'NUMBER', displayName: 'Max bar length (px)', default: 180,
-        description: 'Maximum length of the longest bar on screen. The bar always shows a round distance, so its real length is between about 40% and 100% of this value. Minimum 60.'
+        type: 'NUMBER', displayName: 'Max bar length', default: 180,
+        description: 'Maximum length of the longest bar on screen, in the unit chosen above (px: default 180; %: 5 to 100). The bar always shows a round distance, so its real length is between about 40% and 100% of this value. Never less than 60 px.'
     },
     metricSwitch: {
         type: 'NUMBER', displayName: 'Switch km to m at (m)', default: 999,

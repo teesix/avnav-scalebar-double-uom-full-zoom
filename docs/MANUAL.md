@@ -1,6 +1,6 @@
 # Scale bar plugin manual for AvNav
 
-Plugin version 1.0.0 · manual v0.14 · 11 December 2026
+Plugin version 1.1.0 · manual v0.15 · 23 December 2026
 
 This manual is also available in Dutch (Nederlands) and German (Deutsch). All language versions are in the [docs folder](https://github.com/teesix/avnav-scalebar-double-uom-full-zoom/tree/main/docs).
 
@@ -24,7 +24,7 @@ You need AvNav 20261102 or newer. Only from that version on can plugins be insta
 
 | File | Purpose |
 | --- | --- |
-| `avnav-scalebar-double-uom-1.0.0.zip` | The plugin. You upload this in AvNav. Download it from the [Releases page](https://github.com/teesix/avnav-scalebar-double-uom-full-zoom/releases), under the heading **Assets**. |
+| `avnav-scalebar-double-uom-1.1.0.zip` | The plugin. You upload this in AvNav. Download it from the [Releases page](https://github.com/teesix/avnav-scalebar-double-uom-full-zoom/releases), under the heading **Assets**. |
 | [`legacy/scalebar-user.js`](https://github.com/teesix/avnav-scalebar-double-uom-full-zoom/blob/main/legacy/scalebar-user.js) | Only for older AvNav versions without zip plugins (see Troubleshooting). |
 
 The zip contains one folder, `scalebar-double-uom`, with `plugin.mjs` (the code) and `plugin.json` (version and description). Do not unzip it! Make sure your file manager app does not unzip it either (see **step 1**). Put it on the device you upload from: for the Android app, the phone or tablet itself; for a Pi, Linux or Windows, the device on which you use the browser. See **Installing per platform**.
@@ -37,7 +37,7 @@ Plugins on Android may only contain JavaScript and CSS, no Python, because there
 
 For those who already know AvNav. All steps are included, without explanation. If you want to know what you are doing and why, use the **detailed installation**.
 
-1. Download `avnav-scalebar-double-uom-1.0.0.zip` (or the newer version) from the [Releases page](https://github.com/teesix/avnav-scalebar-double-uom-full-zoom/releases) (under **Assets**) on the device you use AvNav with. Do not unzip it! Make sure your file manager app does not unzip it either.
+1. Download `avnav-scalebar-double-uom-1.1.0.zip` (or the newer version) from the [Releases page](https://github.com/teesix/avnav-scalebar-double-uom-full-zoom/releases) (under **Assets**) on the device you use AvNav with. Do not unzip it! Make sure your file manager app does not unzip it either.
 2. **Menu** → **Plugins** → **Upload** → choose the zip.
 3. **Menu** → **Layouts** → **Edit** (the button in the button bar).
    - Is Current a `system.` layout? Type a name of your own without a dot, for example `my_layout`, and tap **Ok**. AvNav creates the copy `user.my_layout`.
@@ -67,7 +67,7 @@ AvNav installs a plugin from one zip file. That file must be on the device you u
 
 1. On that device, open the Releases page of this plugin:
    https://github.com/teesix/avnav-scalebar-double-uom-full-zoom/releases
-2. Look at the top version on the page (that is the newest, even if it says "Pre-release") under the heading **Assets** and tap `avnav-scalebar-double-uom-1.0.0.zip` (or the newer version).
+2. Look at the top version on the page (that is the newest, even if it says "Pre-release") under the heading **Assets** and tap `avnav-scalebar-double-uom-1.1.0.zip` (or the newer version).
 
    ![Releases page with the zip under Assets](plaatjes/S00a-releases-assets.png)
 
@@ -101,7 +101,7 @@ Do you use AvNav on a Raspberry Pi, Linux or Windows via a browser? Then downloa
 
    ![Plugins page with the Upload button](plaatjes/S02-plugins-upload.png)
 
-4. The window for choosing a file opens. Go to **Downloads** and tap `avnav-scalebar-double-uom-1.0.0.zip` (or the newer version).
+4. The window for choosing a file opens. Go to **Downloads** and tap `avnav-scalebar-double-uom-1.1.0.zip` (or the newer version).
 
    ![Choosing the file in Downloads](plaatjes/S03-bestand-kiezen.png)
 
@@ -300,7 +300,8 @@ The settings are in the widget's window. During installation you get there in st
 | Position | auto, bottom left, bottom right, top left, top right | auto | The corner of the chart. With auto the bar is at the bottom left, to the right of the left widget panel and above the bottom row of widgets. |
 | Side distance (px) | number | 10 | The distance to the left or right edge. With auto it is the extra distance to the left panel. |
 | Top/bottom distance (px) | number | 10 | The distance to the top or bottom edge. With auto it is the extra distance above the bottom widgets. |
-| Max bar length (px) | number, at least 60 | 180 | The maximum length of the longest bar on the screen in pixels. The actual length is between about 40% and 100% of this, because the plugin always chooses a round scale distance. |
+| Max bar length in | pixels (px) or percent of the map width (%) | px | The unit of the next setting. With % the bar adapts to the screen; 40 fits on a phone and on a laptop. A length you already set in pixels is kept: the unit is then px. |
+| Max bar length | number | 180 | The maximum length of the longest bar on the screen, in the unit above (px: at least 60; %: 5 to 100). Never shorter than 60 pixels. The actual length is between about 40% and 100% of this, because the plugin always chooses a round scale distance. |
 | Switch km to m at (m) | number | 999 | The top bar shows metres as long as it is not longer than this number of metres. With 999 it switches to km from 1 km. |
 | Switch nm to yd/ft below (nm) | decimal number | 0.1 | The bottom bar shows yards or feet when it is shorter than this number of nautical miles. 0.1 nm is about 200 yd; that is also one cable. |
 | Small nautical unit | yards (yd), feet (ft) | yd | The unit of the bottom bar below the switch value. |
@@ -422,6 +423,7 @@ The scale bar is an AvNav map widget. AvNav calls it on every redraw of the char
 
 | Version | Changes |
 | --- | --- |
+| 1.1.0 (23 December 2026) | Maximum bar length in pixels or in percent of the map width (setting "Max bar length in"). An existing length in pixels is kept. |
 | 1.0.0 (9 December 2026) | New names: plugin scalebar-double-uom, widget ScaleBar_km_m_nm_yd. English settings with help texts. Position auto next to the widget panels. Configurable switch to m and yd, colour and thickness. Follows the AvNav switch Show User/Plugin objects. |
 | 20261208.3 | Transparent by default with a light outline; background setting; default offsetX 150 and offsetY 20. |
 | 20261208.2 | Thin bars against each other; ticks at 0, halfway and at the end; km on top and nm below; yards as default. |
