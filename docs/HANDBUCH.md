@@ -302,7 +302,8 @@ Die Einstellungen stehen im Fenster des Widgets. Bei der Installation kommen Sie
 | Position | auto, bottom left, bottom right, top left, top right | auto | Die Ecke der Karte. Bei auto steht die Leiste unten links, rechts neben dem linken Widget-Panel und über der unteren Widget-Reihe. |
 | Side distance (px) | Zahl | 10 | Der Abstand zum linken oder rechten Rand. Bei auto ist es der zusätzliche Abstand zum linken Panel. |
 | Top/bottom distance (px) | Zahl | 10 | Der Abstand zum oberen oder unteren Rand. Bei auto ist es der zusätzliche Abstand über den unteren Widgets. |
-| Max bar length (px) | Zahl, mindestens 60 | 180 | Die maximale Länge der längsten Leiste auf dem Bildschirm in Pixeln. Die tatsächliche Länge liegt zwischen etwa 40 % und 100 % davon, weil das Plugin immer eine runde Maßstabsentfernung wählt. |
+| Max bar length in | Pixel (px) oder Prozent der Kartenbreite (%) | px | Die Einheit der nächsten Einstellung. Mit % passt sich die Leiste dem Bildschirm an; 40 passt auf ein Telefon und auf einen Laptop. Eine bereits in Pixeln eingestellte Länge bleibt erhalten: die Einheit steht dann auf px. |
+| Max bar length | Zahl | 180 | Die maximale Länge der längsten Leiste auf dem Bildschirm, in der Einheit darüber (px: mindestens 60; %: 5 bis 100). Nie kürzer als 60 Pixel. Die tatsächliche Länge liegt zwischen etwa 40 % und 100 % davon, weil das Plugin immer eine runde Maßstabsentfernung wählt. |
 | Switch km to m at (m) | Zahl | 999 | Die obere Leiste zeigt Meter, solange sie nicht länger als diese Zahl Meter ist. Bei 999 wechselt sie ab 1 km zu km. |
 | Switch nm to yd/ft below (nm) | Dezimalzahl | 0.1 | Die untere Leiste zeigt Yards oder Fuß, wenn sie kürzer als diese Zahl Seemeilen ist. 0,1 sm sind etwa 200 yd; das ist auch eine Kabellänge. |
 | Small nautical unit | yards (yd), feet (ft) | yd | Die Einheit der unteren Leiste unterhalb des Umschaltwerts. |

@@ -302,7 +302,8 @@ De instellingen staan in het venster van de widget. Bij de installatie kom je da
 | Position | auto, bottom left, bottom right, top left, top right | auto | De hoek van de kaart. Bij auto staat de balk linksonder, rechts van het linker widget-paneel en boven de onderste rij widgets. |
 | Side distance (px) | getal | 10 | De afstand tot de linker- of rechterrand. Bij auto is het de extra afstand tot het linker paneel. |
 | Top/bottom distance (px) | getal | 10 | De afstand tot de boven- of onderrand. Bij auto is het de extra afstand boven de onderste widgets. |
-| Max bar length (px) | getal, minimaal 60 | 180 | De maximale lengte van de langste balk op het scherm in pixels. De werkelijke lengte ligt tussen ongeveer 40% en 100% hiervan, omdat de plugin altijd een ronde schaalafstand kiest. |
+| Max bar length in | pixels (px) of procent van de kaartbreedte (%) | px | De eenheid van de volgende instelling. Met % past de balk zich aan het scherm aan; 40 past op een telefoon én op een laptop. Wie al een lengte in pixels had ingesteld, houdt die: de eenheid staat dan op px. |
+| Max bar length | getal | 180 | De maximale lengte van de langste balk op het scherm, in de eenheid hierboven (px: minimaal 60; %: 5 tot 100). Nooit korter dan 60 pixels. De werkelijke lengte ligt tussen ongeveer 40% en 100% hiervan, omdat de plugin altijd een ronde schaalafstand kiest. |
 | Switch km to m at (m) | getal | 999 | De bovenste balk toont meters zolang hij niet langer is dan dit aantal meter. Bij 999 springt hij vanaf 1 km naar km. |
 | Switch nm to yd/ft below (nm) | getal met decimalen | 0,1 | De onderste balk toont yards of feet als hij korter is dan dit aantal zeemijl. 0,1 nm is ongeveer 200 yd; dat is ook één kabellengte (cable). |
 | Small nautical unit | yards (yd), feet (ft) | yd | De eenheid van de onderste balk onder de omschakelwaarde. |
